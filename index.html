@@ -1,22 +1,335 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PENPE | Shop Closets, Tech & Community Marketplace</title>
-    <meta name="description" content="PENPE - Fashion, tech, and community marketplace. Shop closets, save up to 70% off retail, join live shopping parties, and sell in seconds." />
-    <link rel="icon" type="image/jpeg" href="/penpe_logo.jpg" />
-    <link rel="apple-touch-icon" href="/penpe_logo.jpg" />
-    <meta property="og:image" content="/penpe_logo.jpg" />
-    <meta property="og:title" content="PENPE | Shop Closets, Tech & Community Marketplace" />
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>PENPE | Shop Closets, Tech &amp; Community Marketplace</title>
+    <meta
+      name="description"
+      content="PENPE - Fashion, tech, and community marketplace. Shop closets, save up to 70% off retail, join live shopping parties, and sell in seconds."
+    />
+    <meta property="og:title" content="PENPE | Shop Closets, Tech &amp; Community Marketplace" />
+    <meta
+      property="og:description"
+      content="Buy and sell curated closets, electronics, home decor, jobs, and local services on PENPE Marketplace."
+    />
+    <meta property="og:image" content="./assets/penpe_logo.jpg" />
+    <link rel="icon" type="image/jpeg" href="./assets/favicon.jpg" />
+    <link rel="apple-touch-icon" href="./assets/penpe_logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
   </head>
-  <body class="bg-[#FAF9F6] text-[#18181B] antialiased selection:bg-[#E8DFD3] selection:text-[#18181B] font-sans">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <!-- Top Utility Strip -->
+        <div class="utility-strip">
+          <div class="utility-strip-left">
+            <button type="button" id="city-trigger-btn" class="city-pill">
+              <svg class="icon-svg icon-sm text-burgundy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span id="header-city-label">New York / Tri-State</span>
+              <svg class="icon-svg icon-xs text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <span class="utility-dot">&#8226;</span>
+            <span class="utility-promo">
+              Join the Party &#8226; Shop Curated Closets &amp; Deals up to 70% Off
+            </span>
+          </div>
+
+          <div class="utility-strip-right">
+            <button type="button" class="utility-link" data-nav="safety">
+              <svg class="icon-svg icon-xs text-burgundy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+              </svg>
+              <span class="hide-xs">Posh Protect &amp; Safety</span>
+            </button>
+            <button type="button" class="utility-link" data-nav="forums">
+              <svg class="icon-svg icon-xs text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5.8 11.3 2 22l10.7-3.79"></path>
+                <path d="M4 3h.01"></path>
+                <path d="M22 8h.01"></path>
+                <path d="M15 2h.01"></path>
+                <path d="M22 20h.01"></path>
+                <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"></path>
+                <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"></path>
+                <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"></path>
+                <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"></path>
+              </svg>
+              <span>Posh Parties</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Navigation Bar -->
+        <div class="navbar-main">
+          <div class="brand-wrap">
+            <button type="button" class="brand-btn" data-nav="directory">
+              <div class="brand-avatar-box">
+                <img
+                  src="./assets/penpe_official_logo_1789521085744.jpg"
+                  alt="PENPE Official Logo"
+                  class="brand-avatar-img"
+                />
+                <span class="brand-badge-n">N</span>
+              </div>
+              <div class="brand-text-col">
+                <span class="brand-wordmark">PENPE</span>
+                <span class="brand-subword">Closets &amp; Marketplace</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Desktop Global Search Bar + Live Autocomplete -->
+          <div id="navbar-search-container" class="navbar-search-wrap">
+            <form id="navbar-search-form" class="search-pill-form" autocomplete="off">
+              <select
+                id="navbar-search-category"
+                aria-label="Search Category"
+                class="search-cat-select"
+              >
+                <option value="All">All Categories</option>
+              </select>
+
+              <div class="search-input-box">
+                <svg class="icon-svg icon-md search-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input
+                  id="navbar-search-input"
+                  type="text"
+                  placeholder="Search listings by keyword, brand, or category..."
+                  class="search-text-input"
+                />
+                <button
+                  id="navbar-search-clear"
+                  type="button"
+                  aria-label="Clear search"
+                  class="search-clear-btn"
+                  hidden
+                >
+                  <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <button type="submit" class="search-submit-btn">
+                <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <span>Search</span>
+              </button>
+            </form>
+
+            <div id="navbar-search-dropdown" class="search-dropdown" hidden></div>
+          </div>
+
+          <!-- Desktop Action Controls -->
+          <div class="navbar-actions">
+            <button type="button" class="btn-sell-nav" data-nav="post-ad">
+              <svg class="icon-svg icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 12h8"></path>
+                <path d="M12 8v8"></path>
+              </svg>
+              <span>Sell on PENPE</span>
+            </button>
+
+            <button type="button" id="nav-shop-btn" class="btn-shop-nav">
+              <svg class="icon-svg icon-md text-burgundy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <path d="M3 6h18"></path>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              <span>Shop</span>
+            </button>
+
+            <button type="button" id="nav-likes-btn" class="btn-icon-nav" data-nav="buyer-portal" title="My Likes">
+              <svg class="icon-svg icon-lg text-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+              </svg>
+              <span id="nav-likes-badge" class="nav-count-badge" hidden>0</span>
+            </button>
+
+            <button type="button" id="nav-messages-btn" class="btn-icon-nav" data-nav="messages" title="News &amp; Inquiries">
+              <svg class="icon-svg icon-lg text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span id="nav-messages-badge" class="nav-count-badge" hidden>0</span>
+            </button>
+
+            <div class="user-menu-wrap" id="user-menu-wrap">
+              <button type="button" id="user-menu-btn" class="user-menu-btn">
+                <img
+                  id="nav-user-avatar"
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop"
+                  alt="PENPE Member"
+                  class="user-avatar-sm"
+                />
+                <span id="nav-user-closet-label" class="user-closet-label">My Closet</span>
+                <svg class="icon-svg icon-sm text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+
+              <div id="user-menu-dropdown" class="user-dropdown" hidden>
+                <div class="user-dropdown-head">
+                  <p id="dropdown-user-name" class="user-dropdown-name">Guest Shopper</p>
+                  <p id="dropdown-user-handle" class="user-dropdown-sub">@penpe_member</p>
+                </div>
+                <button type="button" class="user-dropdown-item" data-nav="seller-portal">
+                  <span>My Closet &amp; Sales</span>
+                </button>
+                <button type="button" class="user-dropdown-item" data-nav="buyer-portal">
+                  <span>My Likes (<span id="dropdown-likes-count">0</span>)</span>
+                </button>
+                <button type="button" class="user-dropdown-item" data-nav="messages">
+                  <span>Messages (<span id="dropdown-msgs-count">0</span>)</span>
+                </button>
+                <button type="button" class="user-dropdown-item" data-nav="forums">
+                  <span>Join Posh Parties</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Controls -->
+          <div class="navbar-mobile-actions">
+            <button type="button" class="btn-sell-mobile" data-nav="post-ad">
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 12h8"></path>
+                <path d="M12 8v8"></path>
+              </svg>
+              <span>Sell</span>
+            </button>
+            <button type="button" id="mobile-menu-toggle" class="btn-menu-mobile" aria-label="Toggle Menu">
+              <svg id="mobile-menu-icon-open" class="icon-svg icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12"></line>
+                <line x1="4" x2="20" y1="6" y2="6"></line>
+                <line x1="4" x2="20" y1="18" y2="18"></line>
+              </svg>
+              <svg id="mobile-menu-icon-close" class="icon-svg icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Persistent Mobile Search Bar -->
+        <div class="mobile-search-strip">
+          <form id="mobile-search-form" class="mobile-search-form" autocomplete="off">
+            <select
+              id="mobile-search-category"
+              aria-label="Mobile Search Category"
+              class="mobile-search-cat"
+            >
+              <option value="All">All</option>
+            </select>
+            <input
+              id="mobile-search-input"
+              type="text"
+              placeholder="Search keyword or category..."
+              class="mobile-search-input"
+            />
+            <button
+              id="mobile-search-clear"
+              type="button"
+              aria-label="Clear mobile search"
+              class="mobile-search-clear"
+              hidden
+            >
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+            <button type="submit" aria-label="Submit mobile search" class="mobile-search-submit">
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Department Navigation Rail & Mega-Menu -->
+        <div id="dept-rail-wrapper" class="dept-rail-wrapper">
+          <div id="dept-rail" class="dept-rail no-scrollbar"></div>
+          <div id="dept-mega-menu" class="dept-mega-menu" hidden></div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-drawer" class="mobile-drawer" hidden>
+          <div class="mobile-drawer-grid">
+            <button type="button" class="drawer-tile" data-nav="directory">Explore Closets</button>
+            <button type="button" class="drawer-tile" data-nav="browse">Shop All Items</button>
+            <button type="button" class="drawer-tile drawer-tile-rose" id="drawer-jobs-btn">Jobs &amp; Careers</button>
+            <button type="button" class="drawer-tile" data-nav="seller-portal">Seller Closet</button>
+            <button type="button" class="drawer-tile" data-nav="buyer-portal">My Likes</button>
+            <button type="button" class="drawer-tile" data-nav="messages">Messages</button>
+            <button type="button" class="drawer-tile drawer-tile-full" data-nav="forums">
+              Join Today's Posh Parties
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Application Canvas -->
+      <main id="main-content" class="main-canvas"></main>
+
+      <!-- Modals & Toasts -->
+      <div id="modal-root"></div>
+      <div id="toast-container" class="toast-container"></div>
+
+      <!-- Site Footer -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <img
+                src="./assets/penpe_official_logo_1789521085744.jpg"
+                alt="PENPE Official Logo"
+                class="footer-logo"
+              />
+              <div>
+                <span class="footer-wordmark">PENPE</span>
+                <span id="footer-city-label" class="footer-city">New York / Tri-State</span>
+              </div>
+            </div>
+
+            <div class="footer-links">
+              <button type="button" class="footer-link" data-nav="directory">Directory</button>
+              <button type="button" class="footer-link" data-nav="browse">Browse Closets</button>
+              <button type="button" class="footer-link" data-nav="post-ad">Sell on PENPE</button>
+              <button type="button" class="footer-link" data-nav="seller-portal">Seller Closet</button>
+              <button type="button" class="footer-link" data-nav="buyer-portal">My Likes</button>
+              <button type="button" class="footer-link" data-nav="forums">Posh Parties</button>
+              <button type="button" class="footer-link" data-nav="safety">Posh Protect</button>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <p>&copy; <span id="footer-year"></span> PENPE Marketplace &#8226; All rights reserved.</p>
+            <p>Curated closets, verified luxury, peer-to-peer fashion, electronics &amp; community.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
   </body>
 </html>
-

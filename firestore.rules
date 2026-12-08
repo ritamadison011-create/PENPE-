@@ -1,0 +1,390 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny all paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Connection check document (startup server connectivity test)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // =========================================================================
+    // Global Hardened Primitives
+    // =========================================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // =========================================================================
+    // Entity Validation Blueprints (Anti-Update-Gap)
+    // =========================================================================
+    function isValidUserPublic(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'city', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'avatarUrl', 'city', 'joinedDate',
+          'sellerRating', 'totalReviews', 'role', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string
+        && data.uid == userId
+        && isValidId(data.uid)
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 80
+        && (!('avatarUrl' in data) || (data.avatarUrl is string && data.avatarUrl.size() <= 500))
+        && data.city is string
+        && data.city.size() >= 1
+        && data.city.size() <= 100
+        && (!('joinedDate' in data) || (data.joinedDate is string && data.joinedDate.size() <= 40))
+        && (!('sellerRating' in data) || (data.sellerRating is number && data.sellerRating >= 0 && data.sellerRating <= 5))
+        && (!('totalReviews' in data) || (data.totalReviews is number && data.totalReviews >= 0 && data.totalReviews <= 100000))
+        && data.role in ['buyer', 'seller', 'both']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivate(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'phone', 'zipCode', 'updatedAt'])
+        && data.uid is string
+        && data.uid == userId
+        && isValidId(data.uid)
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 30))
+        && (!('zipCode' in data) || (data.zipCode is string && data.zipCode.size() <= 20))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserFavorite(data, listingId) {
+      return data.keys().hasAll(['listingId', 'createdAt'])
+        && data.keys().hasOnly(['listingId', 'createdAt'])
+        && data.listingId is string
+        && data.listingId == listingId
+        && isValidId(data.listingId)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidListing(data) {
+      return data.keys().hasAll([
+          'title', 'price', 'category', 'subcategory', 'location', 'city',
+          'description', 'images', 'condition', 'sellerId', 'sellerName',
+          'status', 'viewsCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'price', 'originalPrice', 'category', 'subcategory',
+          'brand', 'size', 'location', 'neighborhood', 'city', 'description',
+          'images', 'condition', 'sellerId', 'sellerName', 'sellerRating',
+          'sellerJoined', 'isVerifiedSeller', 'viewsCount', 'likesCount',
+          'sharesCount', 'status', 'isFeatured', 'isUrgent', 'hasDelivery',
+          'attributes', 'createdAt', 'updatedAt'
+        ])
+        && (!('id' in data) || isValidId(data.id))
+        && data.title is string
+        && data.title.size() >= 3
+        && data.title.size() <= 160
+        && data.price is number
+        && data.price >= 0
+        && data.price <= 10000000
+        && (!('originalPrice' in data) || (data.originalPrice is number && data.originalPrice >= 0 && data.originalPrice <= 10000000))
+        && data.category is string
+        && data.category.size() >= 1
+        && data.category.size() <= 80
+        && data.subcategory is string
+        && data.subcategory.size() >= 1
+        && data.subcategory.size() <= 80
+        && (!('brand' in data) || (data.brand is string && data.brand.size() <= 80))
+        && (!('size' in data) || (data.size is string && data.size.size() <= 60))
+        && data.location is string
+        && data.location.size() >= 1
+        && data.location.size() <= 100
+        && (!('neighborhood' in data) || (data.neighborhood is string && data.neighborhood.size() <= 100))
+        && data.city is string
+        && data.city.size() >= 1
+        && data.city.size() <= 100
+        && data.description is string
+        && data.description.size() >= 5
+        && data.description.size() <= 4000
+        && data.images is list
+        && data.images.size() >= 1
+        && data.images.size() <= 10
+        && data.images[0] is string
+        && data.images[0].size() <= 500
+        && data.condition is string
+        && data.condition.size() >= 1
+        && data.condition.size() <= 60
+        && data.sellerId is string
+        && isValidId(data.sellerId)
+        && data.sellerName is string
+        && data.sellerName.size() >= 1
+        && data.sellerName.size() <= 80
+        && (!('sellerRating' in data) || (data.sellerRating is number && data.sellerRating >= 0 && data.sellerRating <= 5))
+        && (!('sellerJoined' in data) || (data.sellerJoined is string && data.sellerJoined.size() <= 40))
+        && (!('isVerifiedSeller' in data) || data.isVerifiedSeller is bool)
+        && data.viewsCount is number
+        && data.viewsCount >= 0
+        && data.viewsCount <= 10000000
+        && (!('likesCount' in data) || (data.likesCount is number && data.likesCount >= 0 && data.likesCount <= 10000000))
+        && (!('sharesCount' in data) || (data.sharesCount is number && data.sharesCount >= 0 && data.sharesCount <= 10000000))
+        && data.status in ['active', 'pending', 'sold', 'expired']
+        && (!('isFeatured' in data) || data.isFeatured is bool)
+        && (!('isUrgent' in data) || data.isUrgent is bool)
+        && (!('hasDelivery' in data) || data.hasDelivery is bool)
+        && (!('attributes' in data) || (
+          data.attributes is list
+          && data.attributes.size() <= 15
+          && (data.attributes.size() == 0 || (
+            data.attributes[0] is map
+            && data.attributes[0].keys().hasOnly(['label', 'value'])
+            && data.attributes[0].label is string
+            && data.attributes[0].label.size() <= 60
+            && data.attributes[0].value is string
+            && data.attributes[0].value.size() <= 120
+          ))
+        ))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMessage(data) {
+      return data.keys().hasAll([
+          'listingId', 'listingTitle', 'listingPrice', 'sellerId', 'sellerName',
+          'buyerId', 'buyerName', 'senderId', 'text', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'listingId', 'listingTitle', 'listingPrice', 'listingImage',
+          'sellerId', 'sellerName', 'buyerId', 'buyerName', 'senderId',
+          'text', 'offerAmount', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.listingId)
+        && data.listingTitle is string
+        && data.listingTitle.size() >= 1
+        && data.listingTitle.size() <= 160
+        && data.listingPrice is number
+        && data.listingPrice >= 0
+        && data.listingPrice <= 10000000
+        && (!('listingImage' in data) || (data.listingImage is string && data.listingImage.size() <= 500))
+        && isValidId(data.sellerId)
+        && data.sellerName is string
+        && data.sellerName.size() >= 1
+        && data.sellerName.size() <= 80
+        && isValidId(data.buyerId)
+        && data.buyerName is string
+        && data.buyerName.size() >= 1
+        && data.buyerName.size() <= 80
+        && isValidId(data.senderId)
+        && data.text is string
+        && data.text.size() >= 1
+        && data.text.size() <= 2000
+        && (!('offerAmount' in data) || (data.offerAmount is number && data.offerAmount >= 0 && data.offerAmount <= 10000000))
+        && data.status in ['unread', 'read', 'accepted', 'declined']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidForumPost(data) {
+      return data.keys().hasAll([
+          'category', 'title', 'author', 'authorId', 'content',
+          'repliesCount', 'likesCount', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'category', 'title', 'author', 'authorId', 'content',
+          'repliesCount', 'likesCount', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.category is string
+        && data.category.size() >= 1
+        && data.category.size() <= 80
+        && data.title is string
+        && data.title.size() >= 3
+        && data.title.size() <= 160
+        && data.author is string
+        && data.author.size() >= 1
+        && data.author.size() <= 80
+        && isValidId(data.authorId)
+        && data.content is string
+        && data.content.size() >= 3
+        && data.content.size() <= 4000
+        && data.repliesCount is number
+        && data.repliesCount >= 0
+        && data.repliesCount <= 100000
+        && data.likesCount is number
+        && data.likesCount >= 0
+        && data.likesCount <= 100000
+        && data.status in ['published', 'archived']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // =========================================================================
+    // Collection Rules
+    // =========================================================================
+
+    // Public User Profiles (no PII) + Isolated Private PII + User Favorites
+    match /users/{userId} {
+      allow get: if isValidId(userId);
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPublic(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (!('sellerRating' in incoming()) || incoming().sellerRating == 5)
+        && (!('totalReviews' in incoming()) || incoming().totalReviews == 0);
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPublic(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'avatarUrl', 'city', 'role', 'updatedAt'
+        ]);
+
+      match /private/{docId} {
+        allow get: if isValidId(userId) && docId == 'info' && isOwner(userId);
+        allow create, update: if isVerifiedUser()
+          && isValidId(userId)
+          && docId == 'info'
+          && isOwner(userId)
+          && isValidUserPrivate(incoming(), userId)
+          && incoming().updatedAt == request.time;
+      }
+
+      match /favorites/{listingId} {
+        allow get: if isValidId(userId) && isValidId(listingId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId);
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(listingId)
+          && isOwner(userId)
+          && isValidUserFavorite(incoming(), listingId)
+          && incoming().createdAt == request.time;
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(listingId)
+          && isOwner(userId);
+      }
+    }
+
+    // Marketplace Listings
+    match /listings/{listingId} {
+      allow get: if isValidId(listingId)
+        && (existing().status == 'active' || (isSignedIn() && existing().sellerId == request.auth.uid));
+      allow list: if existing().status == 'active'
+        || (isSignedIn() && existing().sellerId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(listingId)
+        && isValidListing(incoming())
+        && incoming().sellerId == request.auth.uid
+        && incoming().status == 'active'
+        && incoming().viewsCount == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(listingId)
+        && isValidListing(incoming())
+        && existing().sellerId == request.auth.uid
+        && incoming().sellerId == existing().sellerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (existing().status != 'sold'
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'price', 'originalPrice', 'category', 'subcategory',
+              'brand', 'size', 'location', 'neighborhood', 'city',
+              'description', 'images', 'condition', 'attributes',
+              'isFeatured', 'isUrgent', 'hasDelivery', 'updatedAt'
+            ]))
+          || incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        );
+      allow delete: if isVerifiedUser()
+        && isValidId(listingId)
+        && existing().sellerId == request.auth.uid;
+    }
+
+    // Direct Buyer-Seller Messages & Offers
+    match /messages/{messageId} {
+      allow get: if isSignedIn()
+        && isValidId(messageId)
+        && (existing().buyerId == request.auth.uid || existing().sellerId == request.auth.uid);
+      allow list: if isSignedIn()
+        && (existing().buyerId == request.auth.uid || existing().sellerId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(messageId)
+        && isValidMessage(incoming())
+        && incoming().senderId == request.auth.uid
+        && (incoming().buyerId == request.auth.uid || incoming().sellerId == request.auth.uid)
+        && incoming().status == 'unread'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(messageId)
+        && isValidMessage(incoming())
+        && (existing().buyerId == request.auth.uid || existing().sellerId == request.auth.uid)
+        && existing().buyerId == incoming().buyerId
+        && existing().sellerId == incoming().sellerId
+        && existing().senderId == incoming().senderId
+        && existing().listingId == incoming().listingId
+        && existing().createdAt == incoming().createdAt
+        && incoming().updatedAt == request.time
+        && existing().status in ['unread', 'read']
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+    }
+
+    // Community Forum Posts
+    match /forumPosts/{postId} {
+      allow get: if isValidId(postId)
+        && (existing().status == 'published' || (isSignedIn() && existing().authorId == request.auth.uid));
+      allow list: if existing().status == 'published'
+        || (isSignedIn() && existing().authorId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(postId)
+        && isValidForumPost(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().status == 'published'
+        && incoming().repliesCount == 0
+        && incoming().likesCount == 1
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(postId)
+        && isValidForumPost(incoming())
+        && existing().authorId == request.auth.uid
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && existing().status == 'published'
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'category', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        );
+      allow delete: if isVerifiedUser()
+        && isValidId(postId)
+        && existing().authorId == request.auth.uid;
+    }
+  }
+}

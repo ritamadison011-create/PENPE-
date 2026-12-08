@@ -1,0 +1,466 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public seller/buyer profile containing no PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Public display name."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Public avatar image URL."
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "User's selected marketplace city."
+        },
+        "joinedDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Formatted join month and year."
+        },
+        "sellerRating": {
+          "type": "number",
+          "description": "Average seller rating."
+        },
+        "totalReviews": {
+          "type": "number",
+          "description": "Count of seller reviews."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["buyer", "seller", "both"],
+          "description": "Marketplace role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "city", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private PII isolated strictly for the owning user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "User email address."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "User contact phone."
+        },
+        "zipCode": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "User postal code."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "Listing": {
+      "title": "Listing",
+      "description": "Marketplace item, job, service, or housing listing (public fields only, no PII).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Listing document ID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Listing headline."
+        },
+        "price": {
+          "type": "number",
+          "description": "Asking price in USD (0 for free)."
+        },
+        "originalPrice": {
+          "type": "number",
+          "description": "Original retail price in USD."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Primary department or category."
+        },
+        "subcategory": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Subcategory name."
+        },
+        "brand": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Item brand or employer."
+        },
+        "size": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Size or dimension tag."
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "General neighborhood or borough."
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Metro region."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 4000,
+          "description": "Detailed item description."
+        },
+        "images": {
+          "type": "array",
+          "description": "Bounded array of up to 10 image URLs."
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Item condition."
+        },
+        "sellerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Seller display name."
+        },
+        "sellerRating": {
+          "type": "number",
+          "description": "Seller rating."
+        },
+        "sellerJoined": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Seller join month/year."
+        },
+        "isVerifiedSeller": {
+          "type": "boolean",
+          "description": "Seller verification flag."
+        },
+        "viewsCount": {
+          "type": "number",
+          "description": "View counter."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "pending", "sold", "expired"],
+          "description": "Listing lifecycle status."
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "Featured listing flag."
+        },
+        "isUrgent": {
+          "type": "boolean",
+          "description": "Urgent sale flag."
+        },
+        "hasDelivery": {
+          "type": "boolean",
+          "description": "Shipping/delivery availability."
+        },
+        "attributes": {
+          "type": "array",
+          "description": "Bounded array of up to 15 specification maps."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "price",
+        "category",
+        "subcategory",
+        "location",
+        "city",
+        "description",
+        "images",
+        "condition",
+        "sellerId",
+        "sellerName",
+        "status",
+        "viewsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserFavorite": {
+      "title": "UserFavorite",
+      "description": "Saved/liked listing reference owned by a user.",
+      "type": "object",
+      "properties": {
+        "listingId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID of the favorited listing."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when favorited."
+        }
+      },
+      "required": ["listingId", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Direct buyer-seller message or price offer.",
+      "type": "object",
+      "properties": {
+        "listingId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Target listing ID."
+        },
+        "listingTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Target listing title."
+        },
+        "listingPrice": {
+          "type": "number",
+          "description": "Target listing asking price."
+        },
+        "listingImage": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Thumbnail URL of listing."
+        },
+        "sellerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Seller UID."
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Seller display name."
+        },
+        "buyerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Buyer UID."
+        },
+        "buyerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Buyer display name."
+        },
+        "senderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of message sender."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Message body."
+        },
+        "offerAmount": {
+          "type": "number",
+          "description": "Optional price offer in USD."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["unread", "read", "accepted", "declined"],
+          "description": "Message or offer status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "listingId",
+        "listingTitle",
+        "listingPrice",
+        "sellerId",
+        "sellerName",
+        "buyerId",
+        "buyerName",
+        "senderId",
+        "text",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ForumPost": {
+      "title": "ForumPost",
+      "description": "Community forum discussion or Posh Party topic.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Forum category."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Topic title."
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Author display name."
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Author Firebase Auth UID."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 4000,
+          "description": "Topic body content."
+        },
+        "repliesCount": {
+          "type": "number",
+          "description": "Number of replies."
+        },
+        "likesCount": {
+          "type": "number",
+          "description": "Number of upvotes."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "archived"],
+          "description": "Post visibility status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "category",
+        "title",
+        "author",
+        "authorId",
+        "content",
+        "repliesCount",
+        "likesCount",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public user profiles (no PII)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII document (`info`) strictly owned by userId."
+    },
+    "/users/{userId}/favorites/{listingId}": {
+      "schema": { "$ref": "#/entities/UserFavorite" },
+      "description": "User's saved/liked listing IDs."
+    },
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/Listing" },
+      "description": "Marketplace listings published by users."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Direct buyer-seller inquiries and price offers."
+    },
+    "/forumPosts/{postId}": {
+      "schema": { "$ref": "#/entities/ForumPost" },
+      "description": "Community forum topics and Posh Party discussions."
+    }
+  }
+}

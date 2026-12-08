@@ -1,0 +1,6 @@
+{
+  "name": "PENPE",
+  "description": "PENPE - Fashion, tech, and community marketplace. Shop closets, save up to 70% off retail, join live shopping parties, and sell in seconds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
